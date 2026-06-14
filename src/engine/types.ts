@@ -4,7 +4,7 @@ export interface Trade {
   id: string
   buyDate: string   // ISO yyyy-MM-dd
   sellDate: string  // ISO yyyy-MM-dd
-  option: 'CE' | 'PE'
+  option: 'CE' | 'PE' | 'FUT'
   script: string    // NIFTY, BANKNIFTY, …
   qty: number
   buy: number
@@ -16,6 +16,7 @@ export interface Trade {
 export interface DayFlag {
   date: string       // ISO yyyy-MM-dd
   rulesFollowed: boolean | null
+  netPL?: number     // net P&L after brokerage/taxes (manual entry)
 }
 
 export interface Settings {

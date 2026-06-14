@@ -7,6 +7,7 @@ import { CapitalPlan } from './pages/CapitalPlan'
 import { Stats } from './pages/Stats'
 import { Monthly } from './pages/Monthly'
 import { Settings } from './pages/Settings'
+import { Import } from './pages/Import'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="trades" element={<Trades />} />
+          <Route path="import" element={<Import />} />
           <Route path="journal" element={<Journal />} />
           <Route path="capital-plan" element={<CapitalPlan />} />
           <Route path="stats" element={<Stats />} />

@@ -18,6 +18,7 @@ const EMPTY: Omit<Trade, 'id'> = {
   notes: '',
 }
 
+
 function TradeForm({
   initial,
   onSave,
@@ -49,17 +50,20 @@ function TradeForm({
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-gray-500">Script</span>
-          <select value={form.script} onChange={(e) => set('script', e.target.value)}
-            className="border border-gray-200 rounded-md px-3 py-1.5 text-sm bg-white">
-            {SCRIPTS.map((s) => <option key={s}>{s}</option>)}
-          </select>
+          <input list="script-list" value={form.script}
+            onChange={(e) => set('script', e.target.value.toUpperCase())}
+            className="border border-gray-200 rounded-md px-3 py-1.5 text-sm" />
+          <datalist id="script-list">
+            {SCRIPTS.map((s) => <option key={s} value={s} />)}
+          </datalist>
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-gray-500">Option</span>
-          <select value={form.option} onChange={(e) => set('option', e.target.value as 'CE' | 'PE')}
+          <select value={form.option} onChange={(e) => set('option', e.target.value as 'CE' | 'PE' | 'FUT')}
             className="border border-gray-200 rounded-md px-3 py-1.5 text-sm bg-white">
             <option>CE</option>
             <option>PE</option>
+            <option>FUT</option>
           </select>
         </label>
         <label className="flex flex-col gap-1">

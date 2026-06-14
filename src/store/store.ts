@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { AppState, Trade, DayFlag, Settings } from '../engine/types'
+import type { AppState, Trade, Settings } from '../engine/types'
 
 const DEFAULT_SETTINGS: Settings = {
   startDate: '2026-05-21',
@@ -22,6 +22,8 @@ interface Store extends AppState {
   updateTrade: (trade: Trade) => void
   deleteTrade: (id: string) => void
   setDayFlag: (date: string, rulesFollowed: boolean | null) => void
+  setNetPL: (date: string, netPL: number | undefined) => void
+  bulkImportTrades: (trades: Omit<Trade, 'id'>[], mode: 'replace' | 'append') => void
   updateSettings: (partial: Partial<Settings>) => void
   importState: (state: AppState) => void
   resetToDefaults: () => void
@@ -50,6 +52,21 @@ export const useStore = create<Store>()(
             return { dayFlags: s.dayFlags.map((f) => (f.date === date ? { ...f, rulesFollowed } : f)) }
           }
           return { dayFlags: [...s.dayFlags, { date, rulesFollowed }] }
+        }),
+
+      setNetPL: (date, netPL) =>
+        set((s) => {
+          const exists = s.dayFlags.some((f) => f.date === date)
+          if (exists) {
+            return { dayFlags: s.dayFlags.map((f) => (f.date === date ? { ...f, netPL } : f)) }
+          }
+          return { dayFlags: [...s.dayFlags, { date, rulesFollowed: null, netPL }] }
+        }),
+
+      bulkImportTrades: (newTrades, mode) =>
+        set((s) => {
+          const withIds = newTrades.map((t) => ({ ...t, id: crypto.randomUUID() }))
+          return { trades: mode === 'replace' ? withIds : [...s.trades, ...withIds] }
         }),
 
       updateSettings: (partial) =>
